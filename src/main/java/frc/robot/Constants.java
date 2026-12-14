@@ -53,7 +53,6 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.MAXMotionConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.thethriftybot.server.CAN;
 
 
 /**
@@ -79,7 +78,7 @@ public final class Constants {
     public static final Mode simMode = Mode.SIM;
     public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
-    public static final boolean tuningMode = false;
+    public static final boolean tuningMode = true;
     public static final boolean disableHAL = false;
 
     public static enum Mode {
@@ -289,7 +288,7 @@ public final class Constants {
             default:
                 throw new IllegalStateException("Unrecognized Robot Mode");
         }
-        mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+        
 
         return mechanism;
     }
@@ -500,7 +499,7 @@ public final class Constants {
             default:
                 throw new IllegalStateException("Unrecognized Robot Mode");
         }
-        mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+        
 
         return mechanism;
     }
@@ -526,6 +525,8 @@ public final class Constants {
         public static final int LEADER_ID = 1;
     }
 
+
+    
     public class TurboLikeTheHorseTalontedConstants {
         public static final String NAME = "68_Turbo";
     
@@ -631,7 +632,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -655,7 +656,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -679,7 +680,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -721,7 +722,7 @@ public final class Constants {
         public static final MomentOfInertia MOI = KilogramSquareMeters
             .of(0.5*WHEEL_MASS.in(Kilogram)*Math.pow(WHEEL_RADIUS.in(Meter),2));
 
-        public static final PID SLOT0_PID = new PID(10.0, 0.0, 0.0).withS(0.0); //Postion
+        public static final PID SLOT0_PID = new PID(0.1, 0.0, 0.0).withS(0.0); //Postion
         public static final PID SLOT1_PID = new PID(0.01, 0.0, 0.0).withV(0.511); // Velocity
 
         public static SparkMaxConfig getREVConfig()
@@ -852,7 +853,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -876,7 +877,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -900,7 +901,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -942,8 +943,8 @@ public final class Constants {
         public static final MomentOfInertia MOI = KilogramSquareMeters
             .of(0.5*WHEEL_MASS.in(Kilogram)*Math.pow(WHEEL_RADIUS.in(Meter),2));
 
-        public static final PID SLOT0_PID = new PID(10.0, 0.0, 0.0).withS(0.0); //Postion
-        public static final PID SLOT1_PID = new PID(0.01, 0.0, 0.0).withV(0.511); // Velocity
+        public static final PID SLOT0_PID = new PID(0.08, 0.0, 0.0).withS(0.0); //Postion
+        public static final PID SLOT1_PID = new PID(0.0, 0.0, 0.0).withV(0.1125); // Velocity
 
         public static SparkMaxConfig getREVConfig()
         {
@@ -992,8 +993,8 @@ public final class Constants {
                 .p(SLOT1_PID.P(), ClosedLoopSlot.kSlot1)
                 .i(SLOT1_PID.I(), ClosedLoopSlot.kSlot1)
                 .d(SLOT1_PID.D(), ClosedLoopSlot.kSlot1)
-                .iZone(0, ClosedLoopSlot.kSlot1)
-                .iMaxAccum(0.0, ClosedLoopSlot.kSlot1)
+                .iZone(10, ClosedLoopSlot.kSlot1)
+                .iMaxAccum(0.1, ClosedLoopSlot.kSlot1)
                 .outputRange(-1,1, ClosedLoopSlot.kSlot1)
 
                 // Position slot 2 with motion profile
@@ -1073,7 +1074,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -1097,7 +1098,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            mechanism.enableTunablePID(PIDSlot.SLOT_1, SLOT1_PID);
 
             return mechanism;
         }
@@ -1121,13 +1122,13 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
     }
 
-    public class TurboLikeTheHorseVorflexConstants {
+    public class TurboLikeTheHorseVorflexConstants { 
         public static final String NAME = "88_Turbo";
     
         public static final Angle TOLERANCE_POSITION  = Rotations.of(0.01);
@@ -1294,7 +1295,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -1318,7 +1319,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }
@@ -1342,7 +1343,7 @@ public final class Constants {
                 default:
                     throw new IllegalStateException("Unrecognized Robot Mode");
             }
-            //mechanism.enableTunablePID(PIDSlot.SLOT_0, SLOT0_PID);
+            //
 
             return mechanism;
         }

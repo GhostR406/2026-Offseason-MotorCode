@@ -5,6 +5,7 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Rotation;
+import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
 import java.util.Optional;
@@ -25,9 +26,12 @@ import frc.lib.mechanisms.rotary.RotaryMechanismReal;
 import frc.robot.Constants.DoubleMotorConstants;
 import frc.robot.Constants.Ports;
 import frc.robot.Constants.SingleMotorConstants;
+import frc.robot.Constants.TurboLikeTheHorse550Constants;
+import frc.robot.Constants.TurboLikeTheHorseVortexConstants;
 import frc.robot.subsystems.DoubleMotor;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Motors;
+import frc.robot.subsystems.RaycasterSubsystem;
 import frc.robot.subsystems.SingleMotor;
 
 @SuppressWarnings("unused")
@@ -46,34 +50,16 @@ import frc.robot.subsystems.SingleMotor;
  *
  */
 public class RobotContainer {
+    private final RaycasterSubsystem m_raycaster = new RaycasterSubsystem(TurboLikeTheHorseVortexConstants.getFlywheelIO());
+    Joystick driverJoystick = new Joystick(0);
+    //private CommandXboxController controller = new CommandXboxController(0);
 
-    //private final Motors m_motor = new Motors();
-    // private final SingleMotor m_singleMotor = new SingleMotor(SingleMotorConstants.getSingleMotorIO());
-    // private final DoubleMotor m_doubleMotor = new DoubleMotor(DoubleMotorConstants.getDoubleMotorIO());
-
-    // private final Intake intake = new Intake(
-    // new FlywheelMechanismReal("Intake_Roller",
-    //     new MotorIOSpark(SingleMotorConstants.NAME, SingleMotorConstants.getREVConfig(), Ports.SingleMotor)
-    //     ),
-    // new RotaryMechanismReal("Intake_Pivot",
-    //     new MotorIOSpark(DoubleMotorConstants.NAME, DoubleMotorConstants.getREVConfig(), Ports.DoubleMotorMain),
-    //     DoubleMotorConstants.CONSTANTS,
-    //     Optional.empty(),
-    //     ""
-    //     )
-    // );
-
-    private final Intake m_intake = new Intake(SingleMotorConstants.getSingleMotorIO(), DoubleMotorConstants.getDoubleMotorIO());
-    
-    //Joystick driverJoystick = new Joystick(0);
-    private CommandXboxController controller = new CommandXboxController(0);
-
-    // private JoystickButton btn_1 = new JoystickButton(driverJoystick, 1);
-    // private JoystickButton btn_2 = new JoystickButton(driverJoystick, 2);
-    // private JoystickButton btn_3 = new JoystickButton(driverJoystick, 3);
-    // private JoystickButton btn_4 = new JoystickButton(driverJoystick, 4);
-    // private JoystickButton btn_5 = new JoystickButton(driverJoystick, 5);
-    // private JoystickButton btn_6 = new JoystickButton(driverJoystick, 6);
+    private JoystickButton btn_1 = new JoystickButton(driverJoystick, 1);
+    private JoystickButton btn_2 = new JoystickButton(driverJoystick, 2);
+    private JoystickButton btn_3 = new JoystickButton(driverJoystick, 3);
+    private JoystickButton btn_4 = new JoystickButton(driverJoystick, 4);
+    private JoystickButton btn_5 = new JoystickButton(driverJoystick, 5);
+    private JoystickButton btn_6 = new JoystickButton(driverJoystick, 6);
     // private JoystickButton btn_7 = new JoystickButton(driverJoystick, 7);
     // private JoystickButton btn_8 = new JoystickButton(driverJoystick, 8);
     // private JoystickButton btn_9 = new JoystickButton(driverJoystick, 9);
@@ -89,15 +75,23 @@ public class RobotContainer {
      * Also registers telemetry logging for the drivetrain subsystem.
      */
     public RobotContainer() {
-        m_intake.setDefaultCommand(m_intake.stow());
+        // m_intake.setDefaultCommand(m_intake.stow());
 
-        // btn_4.whileTrue(m_intake.intake());
-        // btn_3.whileTrue(m_intake.unjam());
-        // btn_2.whileTrue(m_intake.turbob());
-        controller.x().whileTrue(m_intake.intake());
-        // controller.x().whileFalse(m_intake.stow());
-        controller.y().whileTrue(m_intake.unjam());
-        controller.b().whileTrue(m_intake.turbob());
+        m_raycaster.setDefaultCommand(m_raycaster.runToStop());
+        btn_1.whileTrue(m_raycaster.runToPosition(180.0));
+        btn_2.whileTrue(m_raycaster.runToPosition(90.0));
+        btn_3.whileTrue(m_raycaster.runToPosition(270.0));
+        btn_4.whileTrue(m_raycaster.runToPosition(0.0));
+        btn_5.whileTrue(m_raycaster.runVelocity(() -> {return RotationsPerSecond.of( ((-driverJoystick.getY()+1)/2) * 100 );}));
+        btn_6.whileTrue(m_raycaster.runSinWave(1));
+
+        // // btn_4.whileTrue(m_intake.intake());
+        // // btn_3.whileTrue(m_intake.unjam());
+        // // btn_2.whileTrue(m_intake.turbob());
+        // controller.x().whileTrue(m_intake.intake());
+        // // controller.x().whileFalse(m_intake.stow());
+        // controller.y().whileTrue(m_intake.unjam());
+        // controller.b().whileTrue(m_intake.turbob());
     }
     
     /**
